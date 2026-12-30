@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["src/lib/proto.ts", "src/lib/api.ts", "src/lib/session.ts", "src/lib/db.ts", "src/lib/theme.ts", "src/lib/validation.ts", "src/lib/types.ts", "src/lib/sync.ts", "src/lib/ws.ts", "src/lib/pwa.ts", "tests/**/*.ts"]
+}

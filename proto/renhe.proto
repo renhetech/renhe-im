@@ -1,0 +1,102 @@
+syntax = "proto3";
+
+package renhe.v1;
+
+// Canonical wire protocol specification for renhe-im v1.
+//
+// Frame envelope (over WSS binary frames):
+//   [1B version = 0x01][1B cmd_id][4B req_id big-endian][protobuf payload]
+//
+// Max frame size: 65,536 bytes (64 KiB).
+//
+// Command IDs:
+//   0x00 PING          (empty payload)
+//   0x01 PONG          (empty payload)
+//   0x10 SEND_MSG      (SendMsgReq)
+//   0x11 SEND_ACK      (SendAckResp)
+//   0x20 SYNC_EVENT    (SyncEventPush)
+//   0x21 READ_RECEIPT  (ReadReceiptFrame)
+//   0x22 TYPING        (TypingFrame)
+//   0x23 PRESENCE      (PresenceFrame)
+//   0x30 RECALL_NOTIFY (RecallNotifyFrame)
+//   0x31 KICK_OR_RESET (KickOrResetFrame)
+
+message MessageProto {
+  string id = 1;
+  string conv_id = 2;
+  uint64 conv_seq = 3;
+  string sender_id = 4;
+  string client_msg_id = 5;
+  string msg_type = 6;
+  string content = 7;
+  string media_sha256 = 8;
+  string media_meta_json = 9;
+  string reply_to_id = 10;
+  string reply_snapshot_json = 11;
+  uint32 cipher_suite = 12;
+  int64 recalled_at = 13;
+  string recalled_by = 14;
+  int64 created_at = 15;
+}
+
+message SendMsgReq {
+  string conv_id = 1;
+  string client_msg_id = 2;
+  string msg_type = 3;
+  string content = 4;
+  string media_sha256 = 5;
+  string media_meta_json = 6;
+  string reply_to_id = 7;
+}
+
+message SendAckResp {
+  string client_msg_id = 1;
+  string msg_id = 2;
+  string conv_id = 3;
+  uint64 conv_seq = 4;
+  uint64 user_sync_seq = 5;
+  int64 created_at = 6;
+  bool duplicate = 7;
+  string error_code = 8;
+  string error_message = 9;
+}
+
+message SyncEventPush {
+  uint64 user_sync_seq = 1;
+  string event_type = 2;
+  string conv_id = 3;
+  MessageProto msg = 4;
+  string payload_json = 5;
+  int64 created_at = 6;
+}
+
+message ReadReceiptFrame {
+  string conv_id = 1;
+  string user_id = 2;
+  uint64 last_read_seq = 3;
+}
+
+message TypingFrame {
+  string conv_id = 1;
+  string user_id = 2;
+  bool is_typing = 3;
+}
+
+message PresenceFrame {
+  string user_id = 1;
+  bool online = 2;
+  int64 last_seen_at = 3;
+}
+
+message RecallNotifyFrame {
+  string conv_id = 1;
+  string msg_id = 2;
+  uint64 conv_seq = 3;
+  string recalled_by = 4;
+  int64 recalled_at = 5;
+}
+
+message KickOrResetFrame {
+  string reason = 1;
+  string message = 2;
+}

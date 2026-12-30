@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ping",
+    "cmd_id": 0,
+    "req_id": 1,
+    "file": "ping.bin",
+    "hex": "010000000001"
+  },
+  {
+    "name": "pong",
+    "cmd_id": 1,
+    "req_id": 1,
+    "file": "pong.bin",
+    "hex": "010100000001"
+  },
+  {
+    "name": "send_msg",
+    "cmd_id": 16,
+    "req_id": 42,
+    "file": "send_msg.bin",
+    "hex": "01100000002a0a07636f6e765f30311208636d69645f3030311a04746578742212e4bda0e5a5bdefbc8c72656e68652d696d213a066d73675f3030"
+  },
+  {
+    "name": "send_ack",
+    "cmd_id": 17,
+    "req_id": 42,
+    "file": "send_ack.bin",
+    "hex": "01110000002a0a08636d69645f30303112066d73675f30311a07636f6e765f3031201128693080c895f2b633"
+  },
+  {
+    "name": "sync_event",
+    "cmd_id": 32,
+    "req_id": 0,
+    "file": "sync_event.bin",
+    "hex": "012000000000086a120b6d6573736167655f6e65771a07636f6e765f30312284010a066d73675f30311207636f6e765f3031181122097573725f616c6963652a08636d69645f3030313204746578743a12e4bda0e5a5bdefbc8c72656e68652d696d2152066d73675f30305a317b2273656e646572223a22426f62222c2270726576696577223a226869222c226d73675f74797065223a2274657874227d7880c895f2b6333080c895f2b633"
+  },
+  {
+    "name": "read_receipt",
+    "cmd_id": 33,
+    "req_id": 7,
+    "file": "read_receipt.bin",
+    "hex": "0121000000070a07636f6e765f303112077573725f626f621811"
+  },
+  {
+    "name": "typing",
+    "cmd_id": 34,
+    "req_id": 8,
+    "file": "typing.bin",
+    "hex": "0122000000080a07636f6e765f303112097573725f616c6963651801"
+  },
+  {
+    "name": "presence",
+    "cmd_id": 35,
+    "req_id": 9,
+    "file": "presence.bin",
+    "hex": "0123000000090a097573725f616c696365100118f4cb95f2b633"
+  },
+  {
+    "name": "recall_notify",
+    "cmd_id": 48,
+    "req_id": 10,
+    "file": "recall_notify.bin",
+    "hex": "01300000000a0a07636f6e765f303112066d73675f3031181122097573725f616c69636528909696f2b633"
+  },
+  {
+    "name": "kick_or_reset",
+    "cmd_id": 49,
+    "req_id": 11,
+    "file": "kick_or_reset.bin",
+    "hex": "01310000000b0a0e6465766963655f7265766f6b6564121853657373696f6e207265766f6b6564206279206f776e6572"
+  }
+]

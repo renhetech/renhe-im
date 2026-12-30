@@ -1,0 +1,139 @@
+/**
+ * renhe-im Theme CSS Variables
+ * Derived from compact high-density IM spatial proportions with mineral-neutral
+ * tints, continuous squircle radii, and WCAG AA (>=4.5:1) verified contrast.
+ * Zero pure #000/#FFF large surfaces or primary text; zero third-party trademarks.
+ */
+
+:root {
+  /* === Spatial Skeleton === */
+  --im-topbar-h: 48px;
+  --im-tabbar-h: 54px;
+  --im-rail-w: 64px;
+  --im-list-pane-w: 320px;
+  --im-chat-row-h: 72px;
+  --im-std-row-h: 56px;
+  --im-section-header-h: 32px;
+  --im-input-bar-h: 52px;
+  --im-input-min-h: 42px;
+  --im-page-px: 16px;
+  --im-avatar-chat: 48px;
+  --im-avatar-contact: 40px;
+  --im-avatar-me: 64px;
+  --im-avatar-gap: 12px;
+  --im-unread-dot: 10px;
+  --im-section-gap: 12px;
+  --im-hairline: 0.5px;
+
+  /* === Squircle Radii === */
+  --im-radius-avatar: 12px;
+  --im-radius-card: 14px;
+  --im-radius-bubble: 16px;
+  --im-radius-bubble-tail: 4px;
+  --im-radius-input: 12px;
+  --im-radius-tile: 14px;
+  --im-radius-pill: 999px;
+
+  /* === Motion (transform & opacity only) === */
+  --im-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --im-dur-fast: 140ms;
+  --im-dur-panel: 200ms;
+
+  /* === Typography === */
+  --im-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --im-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* === Light Mode: Cool Paper Mineral Neutral (WCAG AA Verified) === */
+  color-scheme: light;
+  --im-bg-canvas: #F1F4F7;
+  --im-bg-surface: #FCFDFE;
+  --im-bg-surface-subtle: #F6F8FA;
+  --im-bg-pinned: #E8EEF3;
+  --im-bg-hover: rgba(15, 23, 42, 0.04);
+  --im-bg-active: rgba(13, 148, 136, 0.10);
+  --im-bg-chrome: rgba(247, 249, 251, 0.88);
+  --im-bg-input: #F7F9FB;
+  --im-bg-bubble-peer: #FCFDFE;
+  --im-bg-bubble-self: #DCF5EE;
+  --im-bg-menu-inverse: rgba(34, 41, 48, 0.94);
+
+  --im-border-hairline: rgba(15, 23, 42, 0.08);
+  --im-border-chrome: rgba(15, 23, 42, 0.10);
+  --im-border-input: rgba(15, 23, 42, 0.14);
+
+  --im-text-primary: #14181F;
+  --im-text-secondary: #4A5565;   /* ~6.46:1 on #E8EEF3, >7:1 on #FCFDFE */
+  --im-text-tertiary: #566170;    /* ~5.38:1 on #E8EEF3, ~6.17:1 on #FCFDFE */
+  --im-text-inverse: #F8FAFC;
+
+  --im-accent-fill: #0F766E;
+  --im-accent-fill-hover: #0B5E58;
+  --im-accent-text: #0B6A62;      /* >=5.1:1 on light surfaces including quote-on-self */
+  --im-accent-on-fill: #F8FAFC;   /* ~5.23:1 on #0F766E */
+  --im-accent-soft: rgba(13, 148, 136, 0.10);
+  --im-focus-ring: rgba(13, 148, 136, 0.35);
+
+  --im-unread: #C93038;
+  --im-unread-on-fill: #F8FAFC;   /* ~5.06:1 on #C93038 */
+  --im-warn: #92400E;             /* ~6.96:1 on #FCFDFE */
+  --im-danger: #C22C34;           /* ~4.91:1 on --im-danger-soft over #FCFDFE */
+  --im-danger-soft: rgba(194, 44, 52, 0.08);
+  --im-success: #0B6A62;          /* >=5.1:1 on --im-success-soft over --im-bg-canvas */
+  --im-success-soft: rgba(13, 148, 136, 0.10);
+
+  --im-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 28px rgba(15, 23, 42, 0.06);
+  --im-glass-blur: blur(20px) saturate(160%);
+}
+
+[data-theme="dark"] {
+  /* === Dark Mode: Obsidian Mineral (never pure #000/#FFF) === */
+  color-scheme: dark;
+  --im-bg-canvas: #0E1216;
+  --im-bg-surface: #161B21;
+  --im-bg-surface-subtle: #1B2129;
+  --im-bg-pinned: #1F262F;
+  --im-bg-hover: rgba(226, 232, 240, 0.06);
+  --im-bg-active: rgba(45, 212, 191, 0.12);
+  --im-bg-chrome: rgba(20, 25, 31, 0.88);
+  --im-bg-input: #232A34;
+  --im-bg-bubble-peer: #222933;
+  --im-bg-bubble-self: #113633;
+  --im-bg-menu-inverse: rgba(42, 50, 60, 0.94);
+
+  --im-border-hairline: rgba(226, 232, 240, 0.08);
+  --im-border-chrome: rgba(226, 232, 240, 0.10);
+  --im-border-input: rgba(226, 232, 240, 0.14);
+
+  --im-text-primary: #D9E0E8;
+  --im-text-secondary: #A5B1C0;   /* >=5.04:1 on quote-on-self, >6.3:1 on #113633 */
+  --im-text-tertiary: #9CA8B8;    /* >=4.55:1 on quote-on-self, >=5.4:1 on #113633 */
+  --im-text-inverse: #EEF2F6;
+
+  --im-accent-fill: #2DD4BF;
+  --im-accent-fill-hover: #5EEAD4;
+  --im-accent-text: #2DD4BF;      /* >=8.2:1 on #1F262F */
+  --im-accent-on-fill: #0E1216;   /* ~10.1:1 on #2DD4BF */
+  --im-accent-soft: rgba(45, 212, 191, 0.12);
+  --im-focus-ring: rgba(45, 212, 191, 0.35);
+
+  --im-unread: #F2555A;
+  --im-unread-on-fill: #0E1216;   /* ~5.57:1 on #F2555A */
+  --im-warn: #FBBF24;             /* ~10.37:1 on #161B21 */
+  --im-danger: #F87171;
+  --im-danger-soft: rgba(248, 113, 113, 0.12);
+  --im-success: #2DD4BF;
+  --im-success-soft: rgba(45, 212, 191, 0.12);
+
+  --im-shadow-card: 0 1px 2px rgba(2, 6, 12, 0.4), 0 12px 32px rgba(2, 6, 12, 0.42);
+}
+
+@supports not (backdrop-filter: blur(20px)) {
+  :root {
+    --im-bg-chrome: #F7F9FB;
+  }
+  [data-theme="dark"] {
+    --im-bg-chrome: #14191F;
+  }
+}

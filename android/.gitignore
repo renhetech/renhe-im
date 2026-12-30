@@ -1,0 +1,10 @@
+build/
+dist/
+app/build/
+app/src/main/assets/web/
+local.properties
+*.keystore
+*.jks
+*.apk
+*.idsig
+.gradle/

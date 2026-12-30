@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="renhe_bg_light">#F1F4F7</color>
+    <color name="renhe_bg_dark">#0E1216</color>
+    <color name="renhe_accent">#0D9488</color>
+</resources>
